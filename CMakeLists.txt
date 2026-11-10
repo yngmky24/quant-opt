@@ -21,10 +21,15 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     target_compile_options(opt_core INTERFACE -Wall -Wextra -Wpedantic)
 endif()
 
-# 4. Examples (will build once examples/benchmark_run.cpp exists)
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/examples/benchmark_run.cpp")
-    add_executable(run_benchmarks examples/benchmark_run.cpp)
+# 4. Examples
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/benchmark_run.cpp")
+    add_executable(run_benchmarks src/examples/benchmark_run.cpp)
     target_link_libraries(run_benchmarks PRIVATE opt_core)
+endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/test_eigen.cpp")
+    add_executable(test_eigen src/examples/test_eigen.cpp)
+    target_link_libraries(test_eigen PRIVATE opt_core)
 endif()
 
 
