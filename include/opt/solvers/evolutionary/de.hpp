@@ -32,10 +32,11 @@ namespace opt::solvers {
       F(f),
       rng(seed) {}
     
-    opt::core::SingleObjectiveResult result;
-    
     template <typename Problem>
     opt::core::SingleObjectiveResult minimize(const Problem& problem) {
+      opt::core::SingleObjectiveResult result;
+      result.history.reserve(max_generation);
+
       int dim = problem.dimension();
       opt::core::Bounds bounds = problem.bounds();
       std::uniform_real_distribution<double> dist(0.0, 1.0);
