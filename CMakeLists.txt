@@ -32,4 +32,9 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/test_eigen.cpp")
     target_link_libraries(test_eigen PRIVATE opt_core)
 endif()
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/run_de.cpp")
+    add_executable(run_de src/examples/run_de.cpp)
+    target_link_libraries(run_de PRIVATE opt_core)
+endif()
+
 
