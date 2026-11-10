@@ -31,7 +31,9 @@ namespace opt::solvers {
       Cr(cr),
       F(f),
       rng(seed) {}
-
+    
+    opt::core::SingleObjectiveResult result;
+    
     template <typename Problem>
     opt::core::SingleObjectiveResult minimize(const Problem& problem) {
       int dim = problem.dimension();
@@ -110,15 +112,13 @@ namespace opt::solvers {
             }
           }
         }
-
+        result.history.push_back(best_value);
       }
       // return final solution
-      opt::core::SingleObjectiveResult result;
       result.best_params = best_position;
       result.best_value = best_value;
       result.iterations = max_generation;
       return result;
-      
     } //opt::core::SingleObjectiveResult minimize
   }; 
 } // namespace opt::solver
