@@ -1,7 +1,7 @@
 #pragma once
 #include "opt/core/types.hpp"
+#include "opt/core/random.hpp"
 #include <cstdlib>
-#include <random>
 
 namespace opt::solvers {
   class DE {
@@ -10,7 +10,7 @@ namespace opt::solvers {
     int pop_size; // population size
     double Cr;    // crossover rate
     double F;     // scaling factor
-    std::mt19937_64 rng;
+    core::Random rng;
 
     struct Individual {
       opt::core::Vector position;
@@ -39,8 +39,6 @@ namespace opt::solvers {
 
       int dim = problem.dimension();
       opt::core::Bounds bounds = problem.bounds();
-      std::uniform_real_distribution<double> dist(0.0, 1.0);
-      std::uniform_int_distribution<int> r_id(0,pop_size - 1);
 
       // Track the global best
       double best_value = std::numeric_limits<double>::infinity();
@@ -53,10 +51,7 @@ namespace opt::solvers {
         population[id].position.resize(dim);
         population[id].trial.resize(dim);
 
-        for (int d = 0; d < dim; d++) {
-          double r = dist(rng); // generates a random double in [0.0, 1.0)
-          population[id].position[d] = bounds.lower[d] + r * (bounds.upper[d] - bounds.lower[d]);
-        }
+        population[id].position = rng.uniform_vector(bounds);
 
         // Evaluate fitness
         population[id].fitness_val = problem.evaluate(population[id].position);
@@ -74,9 +69,9 @@ namespace opt::solvers {
         for (int id = 0; id < pop_size; id++) {
           // Randomly pick 3 individuals
           int id_a, id_b, id_c;
-          do {id_a = r_id(rng);} while(id_a==id);
-          do {id_b = r_id(rng);} while(id_b==id_a || id_b==id);
-          do {id_c = r_id(rng);} while(id_c==id_a || id_c==id_b || id_c == id);
+          do {id_a = rng.uniform_int(0, pop_size-1);} while(id_a==id);
+          do {id_b = rng.uniform_int(0, pop_size-1);} while(id_b==id_a || id_b==id);
+          do {id_c = rng.uniform_int(0, pop_size-1);} while(id_c==id_a || id_c==id_b || id_c == id);
 
           // Generate new trial position          
           population[id].trial = population[id_a].position + F * (population[id_b].position - population[id_c].position); 
@@ -86,7 +81,7 @@ namespace opt::solvers {
         for (int id = 0; id < pop_size; id++) {
           int r_dim = rand()%dim;
           for (int d = 0; d < dim; d++) {
-            double r = dist(rng);
+            double r = rng.uniform();
 
             if(r <= Cr || r_dim == d) {
               continue;
