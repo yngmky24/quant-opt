@@ -26,22 +26,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 
 # 4. Examples
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/benchmark_run.cpp")
-    add_executable(run_benchmarks src/examples/benchmark_run.cpp)
-    target_link_libraries(run_benchmarks PRIVATE opt_core)
-endif()
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/test_eigen.cpp")
-    add_executable(test_eigen src/examples/test_eigen.cpp)
-    target_link_libraries(test_eigen PRIVATE opt_core)
-endif()
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/run_de.cpp")
-    add_executable(run_de src/examples/run_de.cpp)
-    target_link_libraries(run_de PRIVATE opt_core)
-endif()
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/examples/run_pso.cpp")
-    add_executable(run_pso src/examples/run_pso.cpp)
-    target_link_libraries(run_pso PRIVATE opt_core)
-endif()
+# Automatically find and build every .cpp file inside src/examples/
+file(GLOB EXAMPLE_SOURCES CONFIGURE_DEPENDS "src/examples/*.cpp")
+foreach(EXAMPLE_PATH ${EXAMPLE_SOURCES})
+    get_filename_component(EXAMPLE_NAME ${EXAMPLE_PATH} NAME_WE)
+    add_executable(${EXAMPLE_NAME} ${EXAMPLE_PATH})
+    target_link_libraries(${EXAMPLE_NAME} PRIVATE opt_core)
+endforeach()
