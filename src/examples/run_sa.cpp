@@ -12,12 +12,12 @@ int main() {
     // Create a 5-dimensional Rastrigin benchmark problem
   opt::benchmarks::Rastrigin rastrigin(1);
 
-  // 2. Configure and instantiate DE solver
+  // 2. Configure and instantiate solver
   opt::solvers::SimulatedAnnealing solver(1000,50,1000,0.98,0.1);
 
   std::cout << "Running Simulated Annealing on 5D Rastrigin problem...\n";
   
-  // 3. Run DE algorithm
+  // 3. Run algorithm
   opt::core::SingleObjectiveResult result = solver.minimize(rastrigin);
 
   // 4. Print results

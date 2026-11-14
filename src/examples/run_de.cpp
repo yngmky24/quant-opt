@@ -12,13 +12,13 @@ int main() {
     // Create a 5-dimensional Rastrigin benchmark problem
   opt::benchmarks::Rastrigin rastrigin(5);
 
-  // 2. Configure and instantiate DE solver
-  opt::solvers::DE de(1000, 40, 0.8, 0.5);
+  // 2. Configure and instantiate solver
+  opt::solvers::DE solver(1000, 40, 0.8, 0.5);
 
   std::cout << "Running Differential Evolution on 5D Rastrigin problem...\n";
   
-  // 3. Run DE algorithm
-  opt::core::SingleObjectiveResult result = de.minimize(rastrigin);
+  // 3. Run algorithm
+  opt::core::SingleObjectiveResult result = solver.minimize(rastrigin);
 
   // 4. Print results
   std::cout << std::scientific << std::setprecision(6);
