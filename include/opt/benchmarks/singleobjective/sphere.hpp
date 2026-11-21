@@ -9,7 +9,7 @@ namespace opt::benchmarks {
     core::Bounds search_bounds;
 
     // Constructor
-    Sphere(int dimension = 2, double range = 5.12) 
+    explicit Sphere(int dimension = 2, double range = 5.12) 
     : dim(dimension), 
       search_bounds(core::Bounds::uniform(dimension, -range, range)) {}
 
@@ -17,13 +17,9 @@ namespace opt::benchmarks {
       return x.squaredNorm();
     }
 
-    core::Bounds bounds() const{
-      return search_bounds;
-    }
+    const core::Bounds& bounds() const { return search_bounds; }
 
-    int dimension() const{
-      return dim;
-    }
+    int dimension() const { return dim; }
   };
 
 } // namespace opt::benchmark

@@ -1,7 +1,5 @@
 #pragma once
-#include "Eigen/Core"
 #include "opt/core/types.hpp"
-#include <cmath>
 #include <numbers>
 
 namespace opt::benchmarks {
@@ -11,7 +9,7 @@ namespace opt::benchmarks {
     core::Bounds search_bounds;
 
     // Constructor
-    Rastrigin(int dimension = 2, double range = 5.12) 
+    explicit Rastrigin(int dimension = 2, double range = 5.12) 
     : dim(dimension), 
       search_bounds(core::Bounds::uniform(dimension, -range, range)) {}
 
@@ -20,13 +18,9 @@ namespace opt::benchmarks {
       return 10.0 * dim + (x.array().square() - 10.0 * (two_pi * x.array()).cos()).sum();
     }
 
-    core::Bounds bounds() const{
-      return search_bounds;
-    }
+    const core::Bounds& bounds() const { return search_bounds; }
 
-    int dimension() const{
-      return dim;
-    }
+    int dimension() const { return dim; }
   };
 
 } // namespace opt::benchmark
