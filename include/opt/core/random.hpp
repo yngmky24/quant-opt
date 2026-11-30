@@ -31,5 +31,16 @@ namespace opt::core{
       }
       return v;
     } 
+
+    // 4. Generate random number from distribution
+    double gaussian(double mu = 0.0, double sigma = 1.0) {
+      std::normal_distribution<double> dist(mu, sigma);
+      return dist(engine);
+    }
+
+    double student_t(double df) {
+      std::student_t_distribution<double> dist(df);
+      return dist(engine);
+    }
   };
 } // namespace opt::core
