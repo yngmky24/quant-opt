@@ -169,5 +169,5 @@ All algorithms in this repository are independent C++ implementations based on t
 
 ## Third-Party Libraries & License
 
+- **quant-opt** is licensed under the **MIT License**; see [LICENSE](LICENSE) for details.
 - **Eigen** (`external/eigen-5.0.1`) is primarily licensed under the **Mozilla Public License 2.0 (MPL-2.0)**; see `external/eigen-5.0.1/COPYING.README` for details.
-- **quant-opt**: *(Add a `LICENSE` file—such as MIT or Apache-2.0—to specify the license for your own code.)*
